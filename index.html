@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Classroom — site mock-up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Cormorant+Garamond:wght@500;700&family=Libre+Baskerville:wght@400;700&family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Site chrome is a neutral school shell; each subject page carries its own world (cave, committee room, kiosk). */
+:root{
+  --ink:#16202e; --muted:#5a6678; --line:#dde2ea; --paper:#f4f6f9; --card:#ffffff;
+  --navy:#17324f; --brass:#c48f2c; --teal:#14857a; --rose:#c2453b;
+  --body:"IBM Plex Sans",system-ui,sans-serif; --display:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+a{color:inherit}
+.mockbar{background:#2b1d05;color:#f6dfaa;font:600 12.5px var(--mono);padding:7px 16px;text-align:center;letter-spacing:.03em}
+.top{background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:12px 22px;flex-wrap:wrap;position:sticky;top:0;z-index:30}
+.top .brand{font-family:var(--display);font-size:20px;font-weight:700;cursor:pointer}
+.top .brand small{display:block;font:500 11.5px var(--mono);color:#b9c8dc;letter-spacing:.06em}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav button{background:transparent;border:0;color:#cfdbe9;font:600 14px var(--body);padding:8px 12px;border-radius:8px}
+.top nav button.on,.top nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+.top .who{margin-left:auto;font-size:13.5px;color:#cfdbe9;display:flex;gap:10px;align-items:center}
+.top .who b{color:#fff}
+.btn{font:600 14px var(--body);border:0;border-radius:8px;padding:9px 15px;background:var(--navy);color:#fff}
+.btn.gold{background:var(--brass);color:#241703}
+.btn.ghost{background:transparent;border:1px solid currentColor}
+.btn.sm{padding:6px 11px;font-size:13px}
+main{max-width:1120px;margin:0 auto;padding:26px 20px 60px}
+.view{display:none}.view.on{display:block}
+h1,h2,h3{text-wrap:balance}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 15px;border-radius:9px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+.hide{display:none!important}
+input,select,textarea{font:15px var(--body);padding:9px 11px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+
+/* ---------- HOME ---------- */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:stretch;margin-bottom:26px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-family:var(--display);font-size:44px;line-height:1.05;margin:0 0 10px;color:var(--navy)}
+.hero p{font-size:17.5px;color:var(--muted);max-width:60ch;margin:0 0 16px}
+.ht{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--brass);border-radius:12px;padding:18px 20px}
+.ht .lab{font:600 12px var(--mono);letter-spacing:.08em;color:var(--brass);text-transform:uppercase}
+.ht h3{margin:6px 0 10px;font-size:19px}
+.ht ol{margin:0;padding-left:20px;font-size:15px}
+.ht li{margin-bottom:6px}
+.ht li small{color:var(--muted)}
+.howrow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+@media(max-width:820px){.howrow{grid-template-columns:1fr 1fr}}
+.how{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.how .n{font:700 13px var(--mono);color:var(--teal)}
+.how b{display:block;margin:4px 0 2px}
+.how span{font-size:14px;color:var(--muted)}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.sechead h2{font-family:var(--display);font-size:26px;margin:0;color:var(--navy)}
+.sechead span{font-size:14px;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tile{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden;color:var(--ink);transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,50,79,.12)}
+.tile .sw{height:62px;background:var(--c);position:relative}
+.tile .sw i{position:absolute;right:10px;bottom:8px;font:700 11px var(--mono);letter-spacing:.06em;color:#fff;background:rgba(0,0,0,.28);padding:3px 7px;border-radius:5px;font-style:normal}
+.tile .tx{padding:10px 12px 12px}
+.tile b{display:block;font-size:15px}
+.tile span{font-size:13.5px;color:var(--muted)}
+.tile.full{outline:2px solid var(--brass)}
+.tile .open{position:absolute;top:8px;left:10px;font:700 10.5px var(--mono);letter-spacing:.06em;background:var(--brass);color:#241703;padding:3px 7px;border-radius:5px}
+.preview{margin-top:14px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--navy));border-radius:12px;padding:16px 18px}
+.preview h3{margin:0 0 4px;font-family:var(--display);font-size:22px}
+.preview p{margin:0 0 8px;color:var(--muted)}
+
+/* sign-in modal */
+.modal{position:fixed;inset:0;background:rgba(10,18,30,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal .box{background:#fff;border-radius:14px;padding:22px 24px;max-width:420px;width:100%}
+.modal h3{margin:0 0 4px;font-family:var(--display);font-size:24px;color:var(--navy)}
+.modal p{margin:0 0 6px;color:var(--muted);font-size:14.5px}
+.err{color:var(--rose);font-size:13.5px;min-height:20px;margin:6px 0}
+
+/* ---------- shared subject page parts ---------- */
+.sp{border-radius:16px;overflow:hidden;margin:-6px 0 0}
+.sp-head{padding:30px 30px 24px;position:relative}
+.sp-head .kick{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.sp-head h1{margin:6px 0 8px;font-size:46px;line-height:1.02}
+.sp-head p{margin:0;max-width:62ch;font-size:16.5px;opacity:.9}
+.guide{display:flex;gap:12px;align-items:flex-start;margin-top:16px;max-width:640px}
+.guide .av{flex:0 0 46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
+.guide .bub{border-radius:12px;padding:10px 14px;font-size:15px}
+.sp-body{padding:22px 30px 30px}
+.plaques{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px}
+@media(max-width:900px){.plaques{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.plaques{grid-template-columns:1fr 1fr}}
+.plq{text-align:left;border-radius:10px;padding:10px 12px;border:1px solid transparent}
+.plq b{display:block;font-size:14.5px}
+.plq span{display:block;font-size:12.5px;opacity:.8;margin-bottom:6px}
+.plq .pb{height:6px;border-radius:4px;overflow:hidden}
+.plq .pb i{display:block;height:100%}
+.plq small{font:600 11.5px var(--mono);opacity:.85}
+.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:20px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.it{border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.it .row{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.it .fam{font:600 11px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.it .t{font-weight:600;font-size:15.5px;margin:2px 0}
+.it .d{font-size:14px;opacity:.8}
+.it .meta{font:500 12px var(--mono);opacity:.7;margin-top:4px}
+.it .note{display:none;margin-top:8px}
+.it.open .note{display:block}
+.it .new{font:700 10.5px var(--mono);padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.panel{border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.panel h3{margin:0 0 8px;font-size:16px}
+.feed .h{padding:8px 0;border-bottom:1px solid currentColor;border-color:rgba(127,127,127,.25);font-size:14.5px}
+.feed .h small{display:block;font:500 11.5px var(--mono);opacity:.7}
+.feed .h:last-child{border-bottom:0}
+.examp{font:600 11px var(--mono);letter-spacing:.06em;opacity:.75}
+.local{font-size:13.5px;margin-top:8px;padding:9px 11px;border-radius:8px;background:rgba(194,69,59,.12);border:1px solid rgba(194,69,59,.4)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{border-radius:20px;padding:6px 12px;font:600 13px var(--body);border:1px solid currentColor;background:transparent;color:inherit;opacity:.8}
+.filters button.on{opacity:1}
+.backup{position:fixed;right:18px;bottom:18px;z-index:40}
+
+/* ---------- THE CAVE ---------- */
+#cave{--l:0;color:#efe6d6;font-family:"Libre Baskerville",Georgia,serif}
+#cave .sp-wrap{background:var(--cbg,#120d08);transition:background .6s}
+#cave.day{color:#2a1d0e}#cave.day .it,#cave.day .panel,#cave.day .plq{background:rgba(255,255,255,.55);border-color:#c9b48a}#cave.day .it .fam{color:#8a5a12}#cave.day .guide .bub{background:#fff8ea;border-color:#c9b48a}
+#cave .sp-head{background:linear-gradient(180deg,rgba(255,190,90,calc(.12 + var(--l)*.5)),transparent),radial-gradient(500px 220px at 20% 120%,rgba(255,140,40,.35),transparent 70%)}
+#cave .sp-head h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:56px}
+
+#cave .guide .av{background:#3a2c1a}
+#cave .guide .bub{background:rgba(255,236,200,.1);border:1px solid rgba(255,220,160,.3)}
+#cave .plq{background:rgba(255,230,190,.08);border-color:rgba(255,220,160,.25);color:inherit}
+#cave .plq .pb{background:rgba(255,230,190,.15)}#cave .plq .pb i{background:#e8b45a}
+#cave .it{background:rgba(255,236,200,.07);border:1px solid rgba(255,220,160,.22)}
+#cave .it.done{border-color:#e8b45a;background:rgba(232,180,90,.14)}
+#cave .it .fam{color:#e8b45a}
+#cave .it .new{background:#e8b45a;color:#2a1d0e}
+#cave .panel{background:rgba(255,236,200,.07);border:1px solid rgba(255,220,160,.22)}
+#cave .btn{background:#e8b45a;color:#2a1d0e}#cave .btn.ghost{background:transparent;color:inherit}
+#cave textarea{background:rgba(255,250,240,.92)}
+#cave .meter{font:600 13px var(--mono);margin-top:12px;opacity:.85}
+
+/* ---------- THE TENTH CHAIR ---------- */
+#econ{color:#1d2a36;font-family:var(--body)}
+#econ .sp-wrap{background:#eef0ec}
+#econ .sp-head{background:#13314d;color:#f3f1ea;border-bottom:6px solid #a8894d}
+#econ .sp-head h1{font-family:"Libre Baskerville",serif;font-size:44px}
+#econ .guide .av{background:#a8894d;color:#13314d}
+#econ .guide .bub{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25)}
+#econ .table{display:flex;gap:10px;justify-content:center;margin:18px 0 0;flex-wrap:wrap}
+#econ .chair{width:54px;height:54px;border-radius:50% 50% 10px 10px;background:#28506f;border:2px solid #a8894d;display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);color:#cbd8e4}
+#econ .chair.you{background:#a8894d;color:#13314d;transform:scale(1.12)}
+#econ .plq{background:#fff;border-color:#d6d9d2;color:#1d2a36}
+#econ .plq .pb{background:#e6e8e2}#econ .plq .pb i{background:#13314d}
+#econ .it{background:#fff;border:1px solid #d6d9d2;border-left:4px solid #a8894d}
+#econ .it.done{background:#f3f7fb;border-color:#13314d}
+#econ .it .fam{color:#7a6230}
+#econ .it .new{background:#a8894d;color:#fff}
+#econ .panel{background:#fff;border:1px solid #d6d9d2}
+#econ .vote{background:#13314d;color:#f3f1ea;border-radius:12px;padding:16px 18px;margin-bottom:14px}
+#econ .vote h3{margin:0 0 4px;font-family:"Libre Baskerville",serif}
+#econ .vote .opts{display:flex;gap:8px;margin:10px 0}
+#econ .vote .opts button{flex:1;padding:12px;border-radius:9px;border:2px solid #a8894d;background:transparent;color:#f3f1ea;font:700 16px var(--body)}
+#econ .vote .opts button.on{background:#a8894d;color:#13314d}
+#econ .vote textarea{background:#f8f6ef}
+#econ .ballots{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#econ .ballots i{width:36px;height:46px;border-radius:4px;background:#f3f1ea;color:#13314d;font:700 11px var(--mono);display:flex;align-items:center;justify-content:center;font-style:normal}
+#econ .local{background:rgba(255,120,110,.15);border-color:rgba(255,150,140,.5);color:#ffe6e2}
+
+/* ---------- LE KIOSQUE ---------- */
+#kiosk{color:#1e2a22;font-family:"Archivo",var(--body)}
+#kiosk .sp-wrap{background:#f2efe6}
+#kiosk .sp-head{background:#1f5a3c;color:#f6f1e3;border-bottom:8px solid #0f3523;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 28px,transparent 28px 56px)}
+#kiosk .sp-head h1{font-family:"Archivo Black",sans-serif;font-size:50px;letter-spacing:-.01em}
+#kiosk .guide .av{background:#f6f1e3}
+#kiosk .guide .bub{background:#f6f1e3;color:#1e2a22}
+#kiosk .plq{background:#fff;border-color:#d9d2bf;color:#1e2a22}
+#kiosk .plq .pb{background:#ebe6d6}#kiosk .plq .pb i{background:#1f5a3c}
+#kiosk .it{background:#fff;border:1px solid #d9d2bf}
+#kiosk .it.done{border-color:#1f5a3c;background:#eef6f0}
+#kiosk .it .fam{color:#1f5a3c}
+#kiosk .it .new{background:#c2453b;color:#fff}
+#kiosk .panel{background:#fff;border:1px solid #d9d2bf}
+#kiosk .rack{background:#1e2a22;color:#f6f1e3;border-radius:12px;padding:14px 16px;margin-bottom:14px}
+#kiosk .rack h3{margin:0 0 2px;font-family:"Archivo Black",sans-serif;font-size:18px;letter-spacing:.02em}
+#kiosk .hl{background:#f6f1e3;color:#1e2a22;border-radius:8px;padding:10px 12px;margin-top:10px}
+#kiosk .hl .src{font:600 11px var(--mono);color:#1f5a3c;letter-spacing:.05em;text-transform:uppercase}
+#kiosk .hl .tag{font:600 11px var(--mono);background:#e9e2cc;padding:2px 6px;border-radius:4px;margin-left:6px}
+#kiosk .hl b{display:block;margin:3px 0 6px;font-size:15px}
+#kiosk .btn{background:#1f5a3c}
+
+/* ---------- TRACKER ---------- */
+.trk h1{font-family:var(--display);font-size:32px;color:var(--navy);margin:0 0 4px}
+.trk .lede{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font:600 13.5px var(--body);color:var(--ink)}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs .sample{margin-left:auto;font:600 11.5px var(--mono);color:var(--rose);border:1px dashed var(--rose);border-radius:6px;padding:4px 8px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:600 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td{font-variant-numeric:tabular-nums}
+tr.me td{background:#fff6e0}
+tr.me td:first-child{box-shadow:inset 4px 0 0 var(--brass)}
+.bar{height:8px;border-radius:5px;background:#e7ebf1;overflow:hidden;min-width:110px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.never{color:var(--rose);font-weight:600}
+.copybox{margin-top:8px;background:#f6f8fb;border:1px dashed var(--line);border-radius:8px;padding:10px;font:13px/1.55 var(--mono);white-space:pre-wrap}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.fcard.me{border-color:var(--brass);box-shadow:inset 4px 0 0 var(--brass)}
+.fcard .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fcard p{margin:6px 0 0;font-size:14px;color:#3b4656}
+.pill{font:600 11px var(--mono);padding:3px 8px;border-radius:12px;background:#e6f3f1;color:var(--teal)}
+
+/* lens */
+.top nav button.lensbtn{border:1px dashed #e4c070;color:#f6dfaa;margin-left:6px}
+.top nav button.lensbtn.lz{background:#c48f2c;color:#241703;border-style:solid}
+.ln{display:none}
+body.lens .ln{display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;padding:9px 13px;border-radius:9px;background:#fff7df;border:1px dashed #c48f2c;color:#3a2a06;font:500 14px/1.45 "IBM Plex Sans",system-ui,sans-serif;animation:lnin .3s both}
+body.lens .ln{flex-wrap:wrap}.ln span{flex:1 1 200px}
+.ln b{font:700 11px "IBM Plex Mono",monospace;letter-spacing:.05em;color:#8a5a12;white-space:nowrap;padding-top:3px;text-transform:uppercase}
+@keyframes lnin{from{opacity:0;transform:translateY(-4px)}}
+/* scenes */
+.scene{position:absolute;right:26px;top:14px;width:290px;height:auto}
+.sp-head.has-scene{padding-right:340px}
+@media(max-width:860px){.scene{display:none}.sp-head.has-scene{padding-right:30px}}
+/* tour */
+.tour{position:fixed;left:18px;bottom:18px;width:350px;max-width:calc(100vw - 36px);background:#fff;color:#16202e;border:2px solid #c48f2c;border-radius:14px;padding:14px 16px;box-shadow:0 14px 36px rgba(0,0,0,.28);z-index:45;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.tour .tc{font:600 11.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:#8a5a12}
+.tour h4{margin:4px 0 4px;font:700 19px "Fraunces",Georgia,serif;color:#17324f}
+.tour p{margin:0 0 12px;font-size:14.5px;line-height:1.45}
+.tour .tr{display:flex;gap:6px;flex-wrap:wrap}
+.tour .btn.ghost{color:#17324f}
+.spot{box-shadow:0 0 0 4px #c48f2c,0 0 0 10px rgba(196,143,44,.25)!important;border-radius:12px;transition:box-shadow .3s}
+/* vote reveal */
+#econ .ballots i{animation:drop .4s both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(-6deg)}}
+/* record */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .n{font-family:var(--display);font-size:44px;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--muted)}
+.subrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:700px){.stats,.subrow{grid-template-columns:1fr}}
+.subc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:12px 14px}
+.subc b{display:block}.subc small{color:var(--muted)}
+.rnote{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14.5px}
+.rnote .pill{margin-right:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="mockbar">MOCK-UP · invented students and sample data · nothing you do here is saved</div>
+<div class="top">
+  <div class="brand" data-go="home">Beyond the Classroom<small>KING EDWARD VI FIVE WAYS · SIXTH FORM</small></div>
+  <nav id="nav">
+    <button data-go="home">Home</button>
+    <button data-go="cave">Classics</button>
+    <button data-go="econ">Economics</button>
+    <button data-go="kiosk">French</button>
+    <button data-go="record">My record</button>
+    <button data-go="tracker">Staff tracker</button>
+    <button id="lensBtn" class="lensbtn">Inspector's lens: off</button>
+  </nav>
+  <div class="who" id="who"></div>
+</div>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>Go further than the specification</h1>
+      <p>Every A-level subject has its own page of free talks, lectures, podcasts, reading, competitions and real data. Pick an activity, do it, and write two or three sentences on what you took from it. Your department and your tutor can see your record, and it becomes the evidence for your UCAS personal statement.</p>
+      <button class="btn gold" id="tourStart">Take the two-minute tour</button> <button class="btn ghost" style="color:var(--navy)" data-go="cave">Start with Classics →</button>
+    </div>
+    <div class="ht">
+      <div class="lab">Autumn 2 · until Fri 18 December</div>
+      <h3>Three picks for this half term</h3>
+      <ol>
+        <li>Classical Association lecture, Thursday 19 November <small>Classics</small></li>
+        <li>Read the minutes of the December MPC decision and vote before it is announced <small>Economics</small></li>
+        <li>Write two sentences in French on one headline a week <small>French</small></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="ln"><b>Personal development · p.44</b><span>Enrichment should be purposeful and varied. Each half term every page gets three dated picks tied to real lectures, deadlines and broadcasts.</span></div>
+  <div class="howrow">
+    <div class="how"><span class="n">01</span><b>Sign in</b><span>Form group, first name and surname initial, and your PIN.</span></div>
+    <div class="how"><span class="n">02</span><b>Choose</b><span>Six kinds of activity: watch, listen, read, do, enter, apply.</span></div>
+    <div class="how"><span class="n">03</span><b>Write a note</b><span>An activity counts once you write what you took from it.</span></div>
+    <div class="how"><span class="n">04</span><b>Use it</b><span>Your tutor gathers your notes for your personal statement.</span></div>
+  </div>
+
+  <div class="ln"><b>Post-16 · p.66</b><span>A suitable range of wider and non-qualification activities: 21 subjects have a printed overview and 17 have a tracked page, with 1,079 activities between them.</span></div>
+  <div class="sechead"><h2>The subject pages</h2><span>Three pages open in full in this mock-up, marked OPEN. Select any other subject for a preview.</span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="preview hide" id="preview"></div>
+</section>
+
+<!-- ================= THE CAVE ================= -->
+<section class="view" id="v-cave"><div id="cave"><div class="sp sp-wrap">
+  <div class="sp-head light has-scene">
+    <svg class="scene" viewBox="0 0 300 190" aria-hidden="true">
+      <path d="M0 190 L0 62 Q40 10 110 30 Q170 0 230 24 Q284 32 300 84 L300 190Z" fill="#1a1209" stroke="#3a2a14" stroke-width="2"/>
+      <ellipse cx="240" cy="66" rx="42" ry="48" fill="#f6e3b0" style="opacity:calc(.22 + var(--l)*.78)"/>
+      <circle cx="240" cy="54" r="15" fill="#ffd36a" style="opacity:calc(.35 + var(--l)*.65)"/>
+      <g fill="#060402" opacity=".85"><circle cx="34" cy="78" r="7"/><rect x="28" y="86" width="12" height="24" rx="4"/><circle cx="58" cy="72" r="8"/><rect x="51" y="81" width="14" height="30" rx="4"/><circle cx="84" cy="80" r="6"/><rect x="79" y="87" width="10" height="22" rx="4"/></g>
+      <ellipse cx="66" cy="174" rx="22" ry="4" fill="#3a2410"/>
+      <path d="M56 172 q-10 -18 2 -30 q2 12 8 12 q-2 -14 8 -22 q10 16 4 40z" fill="#ff9a3c"/><path d="M62 172 q-4 -10 3 -17 q5 8 2 17z" fill="#ffd36a"/>
+      <path d="M92 168 Q130 150 156 124 T214 100" fill="none" stroke="#7a5f33" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <circle class="stone" cx="100" cy="164" r="6" fill="#5a452a"/><circle class="stone" cx="128" cy="148" r="6" fill="#5a452a"/><circle class="stone" cx="154" cy="126" r="6" fill="#5a452a"/><circle class="stone" cx="182" cy="110" r="6" fill="#5a452a"/><circle class="stone" cx="210" cy="100" r="6" fill="#5a452a"/>
+    </svg>
+    <div class="kick">Classical Civilisation · OCR H408</div>
+    <h1>The Cave</h1>
+    <p>Plato's prisoners see only shadows on the wall (<i>Republic</i> 514a). Each activity you complete is a step towards the light, and the page brightens as you climb.</p>
+    <div class="guide"><div class="av">🦉</div><div class="bub" id="caveSay">I am Glaux, Athena's owl. Start at the wall: one programme, then write me what you saw.</div></div>
+  </div>
+  <div class="sp-body light">
+    <div class="plaques" id="cavePlq"></div>
+    <div class="cols">
+      <div><div class="ln"><b>Personal development · p.47</b><span>Talents and interests are extended through a range of opportunities. The written note is the evidence of what the student learned, with a date.</span></div><div class="filters" id="caveFil"></div><div id="caveItems"></div></div>
+      <div>
+        <div class="panel"><h3>The Mouth of the Cave</h3><div class="examp">EXAMPLE HEADLINES · the live page refreshes each morning</div><div class="feed" id="caveFeed"></div></div>
+        <div class="panel"><h3>Your tablet</h3><p style="margin:0;font-size:14.5px;opacity:.85">Every note you write is kept here, in date order, ready for your tutor.</p><div id="caveTab" style="margin-top:8px;font-size:14px"></div></div>
+        <div class="meter" id="caveMeter"></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= THE TENTH CHAIR ================= -->
+<section class="view" id="v-econ"><div id="econ"><div class="sp sp-wrap">
+  <div class="sp-head">
+    <div class="kick">Economics · Edexcel A</div>
+    <h1>The Tenth Chair</h1>
+    <p>The Bank of England's Monetary Policy Committee has nine members. You take the tenth chair: read the same papers, vote before each decision, and compare your vote with the real split.</p>
+    <div class="table" id="chairs"></div>
+    <div class="guide"><div class="av">📜</div><div class="bub" id="econSay">I take the minutes. The papers for the next meeting are on the table. Read them, then cast your vote with a reason.</div></div>
+  </div>
+  <div class="sp-body">
+    <div class="plaques" id="econPlq"></div>
+    <div class="cols">
+      <div><div class="filters" id="econFil"></div><div id="econItems"></div></div>
+      <div>
+        <div class="vote">
+          <h3>Next decision: Bank Rate</h3>
+          <div style="font-size:14px;opacity:.85">Read the latest Monetary Policy Report summary and the CPI release, then vote.</div>
+          <div class="ln"><b>Personal development · p.48</b><span>Students debate issues and engage with views that differ from their own: they commit to a vote in writing, then compare it with the committee. The vote itself is never stored.</span></div>
+          <div class="opts"><button data-v="Cut">Cut</button><button data-v="Hold">Hold</button><button data-v="Raise">Raise</button></div>
+          <label for="econReason" style="color:#f3f1ea">Your reason, as you would write it in the minutes</label>
+          <textarea id="econReason" placeholder="Services inflation is still above target, so…"></textarea>
+          <div class="local hide" id="econLocal"></div>
+          <button class="btn gold" id="castBtn" style="margin-top:10px">Cast my vote</button>
+          <div id="votePre" style="font:500 12.5px var(--mono);margin-top:10px;opacity:.75">The committee's split is shown after you vote.</div>
+          <div id="voteResult" class="hide">
+            <div style="font:600 11.5px var(--mono);margin-top:14px;opacity:.85">EXAMPLE RESULT · how the nine voted (unattributed)</div>
+            <div class="ballots" id="ballots"></div>
+            <div id="voteVerdict" style="margin-top:10px;font-size:14.5px"></div>
+          </div>
+        </div>
+        <div class="panel"><h3>Minute book</h3><div id="econTab" style="font-size:14px"></div></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= LE KIOSQUE ================= -->
+<section class="view" id="v-kiosk"><div id="kiosk"><div class="sp sp-wrap">
+  <div class="sp-head has-scene">
+    <svg class="scene" viewBox="0 0 220 190" aria-hidden="true" style="width:210px">
+      <rect x="108" y="4" width="4" height="14" fill="#d9b44a"/><circle cx="110" cy="20" r="6" fill="#d9b44a"/>
+      <path d="M54 62 Q110 -6 166 62Z" fill="#0f3523" stroke="#d9b44a" stroke-width="2"/>
+      <rect x="46" y="60" width="128" height="16" rx="3" fill="#d9b44a"/>
+      <text x="110" y="72" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="10" fill="#0f3523" letter-spacing="2">PRESSE</text>
+      <rect x="56" y="76" width="108" height="108" fill="#17472f" stroke="#0f3523" stroke-width="2"/>
+      <rect x="66" y="88" width="88" height="52" rx="4" fill="#f6f1e3"/>
+      <rect x="72" y="94" width="22" height="30" fill="#c2453b"/><rect x="98" y="94" width="22" height="30" fill="#2f62a8"/><rect x="124" y="94" width="24" height="30" fill="#d9b44a"/>
+      <rect x="72" y="128" width="76" height="6" fill="#cfc6ac"/>
+      <rect x="66" y="148" width="88" height="28" rx="3" fill="#0f3523"/>
+      <rect x="46" y="182" width="128" height="8" fill="#0f3523"/>
+    </svg>
+    <div class="kick">French · Edexcel A level</div>
+    <h1>Le Kiosque</h1>
+    <p>A Paris news kiosk. The headline rack fills each morning from French news, tagged to the Edexcel themes. Read one, then write two sentences about it in French.</p>
+    <div class="guide"><div class="av">🐈‍⬛</div><div class="bub" id="kioskSay">Bonjour ! Je suis Zazie. Choisis un titre, lis l'article, et écris-moi deux phrases.</div></div>
+  </div>
+  <div class="sp-body">
+    <div class="plaques" id="kioskPlq"></div>
+    <div class="cols">
+      <div><div class="filters" id="kioskFil"></div><div id="kioskItems"></div></div>
+      <div>
+        <div class="rack">
+          <h3>LES TITRES DU JOUR</h3>
+          <div class="examp">EXAMPLE HEADLINES · the live rack refreshes at 05:40</div>
+          <div class="ln"><b>Curriculum link</b><span>Live news tagged to the Edexcel themes, with written French sent to the department. The supercurriculum reinforces the taught course.</span></div>
+          <div id="rack"></div>
+        </div>
+        <div class="panel"><h3>Mon carnet</h3><div id="kioskTab" style="font-size:14px"></div></div>
+      </div>
+    </div>
+  </div>
+</div></div></section>
+
+<!-- ================= RECORD ================= -->
+<section class="view trk" id="v-record">
+  <h1>My record</h1>
+  <p class="lede">Everything you have done across your subjects, in one place. Your tutor sees the same list.</p>
+  <div class="ln"><b>Post-16 · p.66</b><span>Students should be well prepared to progress into education, employment or training. This record is the student's own evidence for a personal statement or an interview.</span></div>
+  <div id="recBody"></div>
+</section>
+
+<!-- ================= TRACKER ================= -->
+<section class="view trk" id="v-tracker">
+  <h1>Staff tracker</h1>
+  <p class="lede">One tracker reads every subject. It opens with a staff key. Anything you have done on the subject pages in this mock-up appears here, highlighted in gold.</p>
+  <div class="ln"><b>Personal development · pp.51–52</b><span>At the strong standard, leaders track who takes part. The tracker shows participation by subject, by student and by form.</span></div>
+  <div class="ln"><b>Post-16 · p.66</b><span>Students from all backgrounds should take part and leaders should evaluate the impact. Students who have not started are listed by name for follow-up, and Copy for UCAS supports preparation for the next step.</span></div>
+  <div class="tabs" id="tabs"><span class="sample">SAMPLE DATA</span></div>
+  <div id="trk"></div>
+</section>
+
+</main>
+
+<button class="btn gold backup hide" id="backup">Backup</button>
+<div class="tour hide" id="tour"><div class="tc" id="tourC"></div><h4 id="tourH"></h4><p id="tourP"></p>
+  <div class="tr"><button class="btn sm gold hide" id="tourAuto"></button><button class="btn sm" id="tourNext">Next</button><button class="btn sm ghost" id="tourBack">Back</button><button class="btn sm ghost" id="tourX">Close tour</button></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal hide" id="modal"><div class="box">
+  <h3>Sign in</h3>
+  <p>Use the invented student below, or type your own first name and a surname initial.</p>
+  <label for="mForm">Form group</label>
+  <select id="mForm"><option>12A</option><option>12B</option><option>12C</option><option>12D</option></select>
+  <label for="mName">First name and surname initial</label>
+  <input id="mName" value="Priya S">
+  <label for="mPin">4-digit PIN</label>
+  <input id="mPin" inputmode="numeric" maxlength="4" value="2468">
+  <div class="err" id="mErr"></div>
+  <div style="display:flex;gap:8px"><button class="btn" id="mGo">Sign in</button><button class="btn ghost" id="mCancel" style="color:var(--navy)">Cancel</button></div>
+  <p style="margin-top:12px;font-size:13px">A full surname is refused, so full names never reach the store. The PIN is kept only as a scrambled hash.</p>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2000)}
+const today=new Date().toISOString().slice(0,10);
+
+/* ---------- state ---------- */
+let user=null; let pending=null;
+const S={cave:{},econ:{},kiosk:{}}; let vote=null; let voteCast=false;
+
+/* ---------- routing ---------- */
+const VIEWS=['home','cave','econ','kiosk','record','tracker'];
+function go(v){if(!VIEWS.includes(v))v='home';
+  if(['cave','econ','kiosk','record'].includes(v)&&!user){pending=v;openModal();return}
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+  $('#backup').classList.toggle('hide',!['cave','econ','kiosk'].includes(v));
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  if(v==='tracker')renderTracker();if(v==='record')renderRecord();
+  window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go)}});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+$('#backup').onclick=()=>toast('Backup copy kept on this device');
+
+/* ---------- sign in ---------- */
+function openModal(){$('#modal').classList.remove('hide');$('#mErr').textContent='';setTimeout(()=>$('#mName').focus(),50)}
+$('#mCancel').onclick=()=>{$('#modal').classList.add('hide');pending=null};
+$('#mGo').onclick=()=>{const n=$('#mName').value.trim(),p=$('#mPin').value.trim();
+  if(!/^[A-Za-z'\-]{2,}\s[A-Za-z]\.?$/.test(n)){$('#mErr').textContent=/\s[A-Za-z]{2,}$/.test(n)?'Use your first name and the first letter of your surname only, for example Priya S.':'Enter your first name and surname initial, for example Priya S.';return}
+  if(!/^\d{4}$/.test(p)){$('#mErr').textContent='Your PIN is four digits.';return}
+  user={form:$('#mForm').value,name:n.replace(/\.$/,'').replace(/\b\w/g,c=>c.toUpperCase())};
+  $('#modal').classList.add('hide');renderWho();toast('Signed in as '+user.name+', '+user.form);
+  const v=pending;pending=null;renderAll();go(v||'cave')};
+function renderWho(){$('#who').innerHTML=user?`Signed in: <b>${esc(user.name)}</b> · ${user.form} <button class="btn sm ghost" id="so">Sign out</button>`:`<button class="btn sm gold" id="si">Sign in</button>`;
+  const so=$('#so');if(so)so.onclick=()=>{user=null;S.cave={};S.econ={};S.kiosk={};resetVoteUI();$('#econReason').value='';renderWho();renderAll();go('home');toast('Signed out')};
+  const si=$('#si');if(si)si.onclick=()=>openModal()}
+renderWho();
+
+/* ---------- home tiles ---------- */
+const SUBJ=[
+ ['Classical Civilisation','The Cave','#6b4a22','cave','Plato\'s cave: students climb from the shadows to the light.'],
+ ['Economics','The Tenth Chair','#13314d','econ','A seat on the Monetary Policy Committee.'],
+ ['French','Le Kiosque','#1f5a3c','kiosk','A Paris news kiosk with live headlines.'],
+ ['Chemistry','The model page','#14857a','','The first tracked page, which set the pattern for every other one: families of activity, written notes and the backup button.'],
+ ['Physics','The Lab','#2f62a8','','A working physics lab with a lab technician as guide and a "physics in the news" feed.'],
+ ['Biology','Field Expedition','#3d7d3a','','A map of six habitats; progress is shown as an index of diversity.'],
+ ['Art','The Underpass','#b8372e','','A street-art wall with a magpie guide and the department\'s own podcasts.'],
+ ['Philosophy','The Walk','#5e4f93','','Six stretches from Athens to Kyoto. Every anecdote is labelled attested, reported or legend.'],
+ ['English Lang & Lit','The Scriptorium','#7a5a2b','','Murray\'s Oxford English Dictionary shed, with pigeonholes and a slip box.'],
+ ['English Literature','The Lighthouse','#2b5f7e','','Six floors, a beam reaching out to sea and a keeper\'s log.'],
+ ['Maths & Further Maths','Hilbert\'s Hotel','#8a3466','','An infinite hotel with a Further Maths wing.'],
+ ['Engineering','The Garage','#c0502f','','An F1 race-team garage with OCR H404 revision binders and workshop projects.'],
+ ['Geography','The Overpass','#2e6f8f','','An Earth-observation satellite making six passes, with a live hazard board.'],
+ ['Music','The Score','#3f3f73','','A full score on a stand; each activity is one bar. Daily Radio 3 programme.'],
+ ['Computer Science','The Repo','#2a3038','','The student\'s own code repository with a contributions graph.'],
+ ['History','The History Line','#7a2c2c','','A station departure board, with a rack of the department\'s 47 podcasts.'],
+ ['Politics','The Division Lobby','#2d5a3d','','The student arrives as a new MP and votes on real Commons divisions.'],
+ ['Psychology','Tracked page to come','#a0603a','','The printed overview is ready, with forty free online courses from the department.']
+];
+$('#tiles').innerHTML=SUBJ.map((s,i)=>`<button class="tile ${s[3]?'full':''}" data-i="${i}" style="--c:${s[2]}"><div class="sw">${s[3]?'<span class="open">OPEN</span>':''}<i>${s[3]?'FULL PAGE':'PREVIEW'}</i></div><div class="tx"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></button>`).join('');
+$('#tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const s=SUBJ[+t.dataset.i];
+  if(s[3]){go(s[3]);return}
+  const p=$('#preview');p.style.setProperty('--c',s[2]);p.classList.remove('hide');
+  p.innerHTML=`<h3 style="color:${s[2]}">${esc(s[0])}: ${esc(s[1])}</h3><p>${esc(s[4])}</p><p style="font-size:14px">This page works the same way as the three open pages in the mock-up. Try <a href="#cave" data-go="cave">Classics</a>, <a href="#econ" data-go="econ">Economics</a> or <a href="#kiosk" data-go="kiosk">French</a>.</p>`;
+  p.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+/* ---------- subject data ---------- */
+const PAGES={
+ cave:{fams:[['Wall','watch'],['Fire','listen'],['Steep Way','read'],['Outside','do'],['Sun','enter'],['Descent','apply']],
+  items:[
+   ['C01','Wall','A recorded university lecture on the Odyssey','Lecture recording from a university Classics faculty, about 60 minutes.','watch'],
+   ['C02','Wall','British Museum: the Parthenon sculptures gallery tour','Online gallery guide with object pages.','watch'],
+   ['C07','Fire','In Our Time: The Odyssey','BBC Radio 4, 45 minutes. Three scholars on Homer\'s poem.','listen',true],
+   ['C08','Fire','Natalie Haynes Stands Up for the Classics','BBC Radio 4 comedy series, 28 minutes each.','listen'],
+   ['C33','Steep Way','Mary Beard, SPQR, chapter 1','A history of ancient Rome; chapter 1 on Cicero\'s finest hour.','read'],
+   ['C34','Steep Way','Plato, Republic 514a–520a: the allegory of the cave','Read it in translation; Stephanus pages given.','read'],
+   ['C21','Outside','Classical Association lecture, Thursday 19 November','Evening lecture, free for students. This half term\'s pick.','do',true],
+   ['C40','Sun','A national Classics essay competition','Essay prizes for sixth-form students, with dates on the live page.','enter'],
+   ['C61','Descent','Oxford Classics (Q800): what the course asks for','Now one four-year course with no admissions test.','apply']],
+  feed:[['Archaeologists report new finds at a Roman villa site','Example · archaeology news'],['Museum opens an exhibition on the Trojan War','Example · exhibitions'],['New translation of the Odyssey reviewed','Example · books']],
+  say:['I am Glaux, Athena\'s owl. Start at the wall: one programme, then write me what you saw.','Good. The fire is warmer than the wall. Keep climbing.','You can see the steep way now. Reading takes you higher.','Daylight. Plato says you must go back down and tell the others.']},
+ econ:{fams:[['Briefing papers','read'],['Committee data','do'],['Speeches','watch'],['On air','listen'],['Competitions','enter'],['Next steps','apply']],
+  items:[
+   ['E01','Briefing papers','Monetary Policy Report: the summary','Bank of England, published with each quarterly decision.','read',true],
+   ['E02','Briefing papers','Monetary Policy Committee minutes','Read how each member argued at the last meeting.','read'],
+   ['E10','Committee data','ONS: Consumer prices inflation (CPI)','The monthly release. Find services inflation.','do'],
+   ['E11','Committee data','OBR: Economic and fiscal outlook, overview','The forecast published with each Budget.','do'],
+   ['E20','Speeches','Bank of England: a speech by an MPC member','Watch, then note where they disagreed with the majority.','watch'],
+   ['E30','On air','The Economics Show (Financial Times)','Podcast, about 30 minutes.','listen'],
+   ['E40','Competitions','Royal Economic Society: Young Economist of the Year','National essay competition for sixth-form students.','enter',true],
+   ['E50','Next steps','Keynes, General Theory, chapter 12','On long-term expectation and "animal spirits".','apply']],
+  say:['I take the minutes. The papers for the next meeting are on the table. Read them, then cast your vote with a reason.','Noted in the minute book.','The Governor will want your reasons in writing.']},
+ kiosk:{fams:[['Regarder','watch'],['Écouter','listen'],['Lire','read'],['Faire','do'],['Participer','enter'],['Postuler','apply']],
+  items:[
+   ['F01','Regarder','La Haine (Kassovitz, 1995): the opening ten minutes','Set film. Note what the first scene says about the banlieue.','watch'],
+   ['F02','Regarder','1jour1actu: one short video on laïcité','Two minutes, in simple French with subtitles.','watch',true],
+   ['F10','Écouter','RFI: Journal en français facile','Ten-minute news bulletin in clear French.','listen'],
+   ['F11','Écouter','France Inter: a music programme','Listen for one artist and the theme of one song.','listen'],
+   ['F20','Lire','Delphine de Vigan, No et moi, chapters 1–3','Set text. Who is No and how does Lou meet her?','read'],
+   ['F30','Faire','Write two sentences on a headline each week','Your sentences go to the French department.','do'],
+   ['F40','Participer','A national competition in French','Writing and translation prizes for sixth-form students.','enter'],
+   ['F50','Postuler','French at university: year abroad options','What a degree with a year in France involves.','apply']],
+  rack:[['Le Monde','La politique','Le gouvernement présente son budget pour l\'année prochaine'],['France 24','La musique','Un festival de musique bat son record de fréquentation'],['RFI facile','La famille','Une enquête sur les grands-parents et la garde des enfants']],
+  say:['Bonjour ! Je suis Zazie. Choisis un titre, lis l\'article, et écris-moi deux phrases.','Très bien ! Ton carnet se remplit.','Deux phrases, c\'est parfait. Encore un ?']}
+};
+
+/* ---------- render a subject page ---------- */
+const filt={cave:'all',econ:'all',kiosk:'all'};
+function counted(k,id){const s=S[k][id];return s&&s.done&&(s.note||'').trim()}
+function renderPage(k){
+  const P=PAGES[k],st=S[k];
+  $('#'+k+'Plq').innerHTML=P.fams.map(f=>{const its=P.items.filter(i=>i[1]===f[0]);const n=its.filter(i=>counted(k,i[0])).length;
+    return `<div class="plq"><b>${esc(f[0])}</b><span>${f[1]}</span><div class="pb"><i style="width:${its.length?n/its.length*100:0}%"></i></div><small>${n} of ${its.length}</small></div>`}).join('');
+  $('#'+k+'Fil').innerHTML=['all',...P.fams.map(f=>f[0])].map(f=>`<button data-f="${esc(f)}" class="${filt[k]===f?'on':''}">${f==='all'?'All':esc(f)}</button>`).join('');
+  $('#'+k+'Items').innerHTML=P.items.filter(i=>filt[k]==='all'||i[1]===filt[k]).map(i=>{const s=st[i[0]]||{};
+    return `<div class="it ${s.done?'done open':''}" data-id="${i[0]}"><div class="row"><div><div class="fam">${esc(i[1])} · ${i[4]}${i[5]?'<span class="new">THIS HALF TERM</span>':''}</div><div class="t">${esc(i[2])}</div><div class="d">${esc(i[3])}</div>${s.done?`<div class="meta">Done ${s.date}</div>`:''}</div>
+    <button class="btn sm ${s.done?'':'ghost'}" data-done>${s.done?'Done ✓':'Mark done'}</button></div>
+    <div class="note"><label>What did you take from it?</label><textarea data-note placeholder="Two or three sentences for your record">${esc(s.note||'')}</textarea>${s.done&&!(s.note||'').trim()?'<div style="font-size:13px;color:#c2453b;margin-top:4px">Write a note to count this activity.</div>':''}</div></div>`}).join('');
+  const notes=P.items.filter(i=>counted(k,i[0])).map(i=>`<p style="margin:6px 0"><b>${esc(i[2])}</b><br>${esc(st[i[0]].note)}</p>`).join('');
+  $('#'+k+'Tab').innerHTML=notes||'<span style="opacity:.7">Nothing written yet.</span>';
+  const n=P.items.filter(i=>counted(k,i[0])).length;
+  if(k==='cave'){const l=Math.min(1,n/5);$('#cave').style.setProperty('--l',l.toFixed(2));$('#cave').style.setProperty('--cbg',['#120d08','#1f160c','#2e2112','#40301a','#54401f','#eadfc6'][Math.min(5,n)]);$('#cave').classList.toggle('day',n>=5);$$('#cave .stone').forEach((c,i)=>c.setAttribute('fill',i<n?'#ffd36a':'#5a452a'));$('#caveMeter').textContent=`${n} of ${P.items.length} stones passed · the cave is ${Math.round(l*100)}% lit`;
+    $('#caveSay').textContent=P.say[Math.min(P.say.length-1,Math.floor(n/2)+(n>0?1:0))]||P.say[0];
+    $('#caveFeed').innerHTML=P.feed.map(f=>`<div class="h">${esc(f[0])}<small>${esc(f[1])}</small></div>`).join('')}
+  if(k==='econ'){$('#chairs').innerHTML=Array.from({length:9},(_,i)=>`<div class="chair">${i+1}</div>`).join('')+`<div class="chair you">YOU</div>`;
+    if(n>0&&!vote)$('#econSay').textContent=P.say[1]}
+  if(k==='kiosk'){$('#rack').innerHTML=P.rack.map((r,i)=>{const s=st['R'+i]||{};return `<div class="hl"><span class="src">${esc(r[0])}</span><span class="tag">${esc(r[1])}</span><b>${esc(r[2])}</b>
+    ${s.done?`<div style="font-size:13.5px"><b style="display:inline;font-size:13.5px">Tes phrases :</b> ${esc(s.note||'')}</div>`:`<textarea data-rack="${i}" placeholder="Deux phrases en français…" style="min-height:52px">${esc(s.draft||'')}</textarea><button class="btn sm" data-lu="${i}" style="margin-top:6px">J'ai lu</button>`}</div>`}).join('');
+    $('#kioskSay').textContent=P.say[Math.min(2,n)]||P.say[0]}
+}
+function renderAll(){['cave','econ','kiosk'].forEach(renderPage)}
+['cave','econ','kiosk'].forEach(k=>{
+  const root=$('#v-'+k);
+  root.addEventListener('click',e=>{
+    const f=e.target.closest('[data-f]');if(f){filt[k]=f.dataset.f;renderPage(k);return}
+    const it=e.target.closest('.it');
+    if(it&&e.target.matches('[data-done]')){const id=it.dataset.id;const s=S[k][id]=S[k][id]||{};s.done=!s.done;s.date=s.done?today:undefined;renderPage(k);
+      if(s.done){toast('Saved. Now write what you took from it.');const ta=root.querySelector(`.it[data-id="${id}"] textarea`);ta&&ta.focus()}}
+    const lu=e.target.closest('[data-lu]');if(lu){const i=lu.dataset.lu,s=S.kiosk['R'+i]=S.kiosk['R'+i]||{};
+      if(!(s.draft||'').trim()){toast('Écris tes deux phrases d\'abord');return}
+      s.done=true;s.note=s.draft;s.date=today;renderPage('kiosk');toast('Sent to the French department')}
+  });
+  root.addEventListener('input',e=>{const it=e.target.closest('.it');
+    if(it&&e.target.matches('[data-note]')){const s=S[k][it.dataset.id]=S[k][it.dataset.id]||{};s.note=e.target.value}
+    if(e.target.matches('[data-rack]')){const s=S.kiosk['R'+e.target.dataset.rack]=S.kiosk['R'+e.target.dataset.rack]||{};s.draft=e.target.value}});
+  root.addEventListener('change',e=>{if(e.target.matches('[data-note]')){renderPage(k);if((e.target.value||'').trim())toast('Note saved to your record')}});
+});
+/* econ vote */
+$$('#econ .opts button').forEach(b=>b.onclick=()=>{if(voteCast)return;vote=b.dataset.v;$$('#econ .opts button').forEach(x=>x.classList.toggle('on',x===b));showLocal();$('#econSay').textContent=PAGES.econ.say[2]});
+$('#econReason').addEventListener('input',showLocal);
+function showLocal(){const r=$('#econReason').value.trim();const l=$('#econLocal');if(!vote){l.classList.add('hide');return}
+  l.classList.remove('hide');l.innerHTML=`<b>Kept on this device only:</b> your vote "${esc(vote)}"${r?' and your reason':''}. A vote with a reason is a political opinion, so the school's record shows only that you voted.`}
+
+/* ---------- tracker ---------- */
+const BASE={
+ 'Classical Civilisation':[24,61,73],'Chemistry':[41,48,58],'Physics':[38,35,64],'Biology':[46,52,55],'History':[52,44,88],
+ 'Economics':[49,29,53],'Politics':[31,57,91],'French':[18,72,83],'English Literature':[40,50,62],'Geography':[37,41,70]};
+const DEPT={cave:'Classical Civilisation',econ:'Economics',kiosk:'French'};
+const SAMPLE_PUPILS={
+ 'Classical Civilisation':[['Tom H','12A',11,'2 days ago','BMCA lecture on Homeric similes: the lion simile in Book 22 is about loss.'],['Ella M','12C',7,'last week','Read Republic 514a; the prisoners never choose to turn round.'],['Sam R','12B',2,'3 weeks ago','—'],['Grace L','12A',0,'never','—']],
+ 'Economics':[['Ben O','12A',5,'4 days ago','OBR overview: debt interest is now a bigger share of spending.'],['Hana Y','12D',9,'today','Voted, and read the minutes afterwards.'],['Grace L','12A',0,'never','—']],
+ 'French':[['Aisha K','12A',12,'yesterday','Écrit deux phrases sur le budget.'],['Leo F','12B',6,'last week','RFI facile every morning this week.'],['Grace L','12A',0,'never','—']]};
+let tview='school',tdept='Classical Civilisation';
+const TV=[['school','Sixth-form team'],['dept','Head of department'],['form','Tutor: 12A']];
+$('#tabs').insertAdjacentHTML('afterbegin',TV.map(v=>`<button data-tv="${v[0]}">${v[1]}</button>`).join(''));
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tv]');if(b){tview=b.dataset.tv;renderTracker()}});
+function myCount(k){const P=PAGES[k];let n=P.items.filter(i=>counted(k,i[0])).length;if(k==='kiosk')n+=Object.keys(S.kiosk).filter(x=>x[0]==='R'&&S.kiosk[x].done).length;if(k==='econ'&&voteCast)n+=1;return n}
+function myNotes(k){const P=PAGES[k];const out=P.items.filter(i=>counted(k,i[0])).map(i=>[i[2],S[k][i[0]].note]);
+  if(k==='kiosk')P.rack.forEach((r,i)=>{const s=S.kiosk['R'+i];if(s&&s.done)out.push([r[2],s.note])});return out}
+function renderTracker(){$$('#tabs [data-tv]').forEach(b=>b.classList.toggle('on',b.dataset.tv===tview));let h='';
+  if(tview==='school'){
+    h=`<div class="tcard"><table><tr><th>Subject</th><th>Activities</th><th>Students signed in</th><th>Active in last 14 days</th><th></th></tr>`+
+      Object.entries(BASE).map(([s,v])=>{const k=Object.keys(DEPT).find(x=>DEPT[x]===s);const mine=user&&k&&myCount(k)>0;const signed=v[0]+(mine?1:0);
+      return `<tr class="${mine?'me':''}"><td>${s}${mine?' <span class="pill">+ you</span>':''}</td><td>${v[2]}</td><td>${signed}</td><td>${v[1]}%</td><td><div class="bar"><i style="width:${v[1]}%"></i></div></td></tr>`}).join('')+`</table></div>`;
+  }else if(tview==='dept'){
+    h=`<div class="tabs" style="margin-bottom:10px">${Object.values(DEPT).map(d=>`<button data-td="${d}" class="${tdept===d?'on':''}">${d}</button>`).join('')}</div>`;
+    const k=Object.keys(DEPT).find(x=>DEPT[x]===tdept);let rows=SAMPLE_PUPILS[tdept].slice();
+    if(user&&myCount(k)>0){const ns=myNotes(k);rows.unshift([user.name,user.form,myCount(k),'just now',ns.length?ns[ns.length-1][1]:(k==='econ'?'Vote cast (the vote and reason are not sent)':'—'),true])}
+    h+=`<div class="tcard"><table><tr><th>Student</th><th>Form</th><th>Done</th><th>Last active</th><th>Latest note</th><th></th></tr>`+
+      rows.map(p=>`<tr class="${p[5]?'me':''}"><td>${esc(p[0])}</td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]==='never'?'<span class="never">not started</span>':p[3]}</td><td style="color:#3b4656">${esc(p[4])}</td><td><button class="btn sm ghost" style="color:var(--navy)" data-reset="${esc(p[0])}">Reset PIN</button></td></tr>`).join('')+`</table></div>
+      <p style="color:var(--muted);font-size:14px">Students who have not started are listed by name so the department and tutor can follow them up.${tdept==='Economics'?' Votes and reasons never appear here: the page sends only that a vote was cast.':''}</p>`;
+  }else{
+    const forms=[['Tom H',[['Classical Civilisation','BMCA lecture on Homeric similes: the lion simile in Book 22 is about loss.'],['English Literature','Read the Paris Review interview with Heaney.']]],
+      ['Aisha K',[['French','Écrit deux phrases sur le budget.'],['Chemistry','RSC Olympiad practice paper: equilibrium questions were hardest.']]],['Grace L',[]]];
+    if(user){const mine=[];Object.keys(DEPT).forEach(k=>myNotes(k).forEach(n=>mine.push([DEPT[k],n[0]+': '+n[1]])));if(mine.length)forms.unshift([user.name,mine,true])}
+    if(user&&user.form!=='12A')h+=`<p style="color:var(--muted);font-size:14px">You signed in as ${user.form}; for the mock-up your student is shown in 12A as well.</p>`;
+    h+=forms.map((f,i)=>`<div class="fcard ${f[2]?'me':''}"><div class="hd"><b>${esc(f[0])} <span style="font-weight:400;color:var(--muted);font-size:13.5px">· ${f[1].length} note${f[1].length===1?'':'s'}</span></b>${f[1].length?`<button class="btn sm" data-ucas="${i}">Copy for UCAS</button>`:'<span class="never" style="font-size:13.5px">not started</span>'}</div>
+      ${f[1].map(s=>`<p><b>${esc(s[0])}:</b> ${esc(s[1])}</p>`).join('')}<div class="copybox hide" id="uc${i}"></div></div>`).join('');
+    window._forms=forms}
+  $('#trk').innerHTML=h}
+$('#trk').addEventListener('click',e=>{const d=e.target.closest('[data-td]');if(d){tdept=d.dataset.td;renderTracker();return}
+  const r=e.target.closest('[data-reset]');if(r){toast('PIN reset for '+r.dataset.reset+'. The new PIN is shown to the teacher once.');return}
+  const u=e.target.closest('[data-ucas]');if(u){const f=window._forms[+u.dataset.ucas];const txt=`${f[0]}, supercurricular notes\n`+f[1].map(s=>`• ${s[0]}: ${s[1]}`).join('\n');
+    const box=$('#uc'+u.dataset.ucas);box.textContent=txt;box.classList.remove('hide');try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Shown below'))}catch(err){toast('Shown below')}}});
+
+
+/* ---------- vote reveal ---------- */
+function resetVoteUI(){vote=null;voteCast=false;$$('#econ .opts button').forEach(x=>x.classList.remove('on'));$('#voteResult').classList.add('hide');$('#votePre').classList.remove('hide');$('#castBtn').textContent='Cast my vote';$('#castBtn').disabled=false;$('#econLocal').classList.add('hide')}
+function castVote(){if(voteCast)return;if(!vote){toast('Choose Cut, Hold or Raise first');return}
+  if(!$('#econReason').value.trim()){toast('Write your reason first');$('#econReason').focus();return}
+  voteCast=true;$('#castBtn').textContent='Vote cast ✓';$('#castBtn').disabled=true;$('#votePre').classList.add('hide');$('#voteResult').classList.remove('hide');
+  $('#ballots').innerHTML=['HOLD','HOLD','HOLD','HOLD','HOLD','CUT','CUT','CUT','CUT'].map((v,i)=>`<i style="animation-delay:${i*90}ms">${v}</i>`).join('');
+  $('#voteVerdict').innerHTML=vote==='Hold'?'The committee held by five votes to four. <b>You voted with the majority.</b>':vote==='Cut'?'The committee held by five votes to four. <b>You voted with the minority of four.</b> Read their reasons in the minutes.':'Nobody on the committee voted to raise. <b>Read the minutes to see why.</b>';
+  $('#econSay').textContent='Recorded. The school sees that you voted. It does not see how.';toast('Vote cast. Only the fact that you voted is sent.');renderPage('econ')}
+$('#castBtn').onclick=castVote;
+
+/* ---------- my record ---------- */
+const DCOL={cave:'#6b4a22',econ:'#13314d',kiosk:'#1f5a3c'};
+function renderRecord(){if(!user)return;const rows=[];Object.keys(DEPT).forEach(k=>myNotes(k).forEach(n=>rows.push([DEPT[k],n[0],n[1]])));
+  const total=Object.keys(DEPT).reduce((a,k)=>a+myCount(k),0),subs=Object.keys(DEPT).filter(k=>myCount(k)>0).length,words=rows.reduce((a,r)=>a+r[2].trim().split(/\s+/).length,0);
+  let h=`<div class="stats"><div class="stat"><div class="n">${total}</div><span>activities counted</span></div><div class="stat"><div class="n">${subs}</div><span>subject${subs===1?'':'s'} with a record</span></div><div class="stat"><div class="n">${words}</div><span>words written in your notes</span></div></div>
+   <div class="subrow">`+Object.keys(DEPT).map(k=>`<div class="subc" style="--c:${DCOL[k]}"><b>${DEPT[k]}</b><small>${myCount(k)} counted${k==='econ'&&voteCast?' · 1 vote cast':''}</small><div style="margin-top:8px"><button class="btn sm ghost" style="color:var(--navy)" data-go="${k}">Open the page</button></div></div>`).join('')+`</div>`;
+  h+=rows.length?`<div class="sechead"><h2>Your notes</h2><button class="btn sm" id="recCopy">Copy my notes</button></div>`+rows.map(r=>`<div class="rnote"><span class="pill">${esc(r[0])}</span><b>${esc(r[1])}</b><br>${esc(r[2])}</div>`).join('')+`<div class="copybox hide" id="recBox"></div>`
+    :`<div class="rnote">Nothing recorded yet. Open a subject page, mark an activity done and write what you took from it.</div>`;
+  $('#recBody').innerHTML=h;const c=$('#recCopy');
+  if(c)c.onclick=()=>{const txt=`${user.name}, supercurricular notes\n`+rows.map(r=>`• ${r[0]}: ${r[1]}. ${r[2]}`).join('\n');const b=$('#recBox');b.textContent=txt;b.classList.remove('hide');try{navigator.clipboard.writeText(txt).then(()=>toast('Copied'),()=>toast('Shown below'))}catch(e){toast('Shown below')}}}
+
+/* ---------- inspector's lens ---------- */
+function setLens(on){document.body.classList.toggle('lens',on);const b=$('#lensBtn');b.classList.toggle('lz',on);b.textContent="Inspector's lens: "+(on?'on':'off');if(on)toast('Gold notes show what each feature meets in the Ofsted toolkit')}
+$('#lensBtn').onclick=()=>setLens(!document.body.classList.contains('lens'));
+
+/* ---------- guided tour ---------- */
+function ensureUser(){if(!user){user={form:'12A',name:'Priya S'};renderWho();renderAll();toast('Signed in as the invented student Priya S, 12A')}}
+function seq(fns,gap){fns.forEach((f,i)=>setTimeout(f,i*gap))}
+const CAVE_AUTO=[['C07','The speakers argued that Odysseus survives by lying, which made me question whether he is a hero at all.'],['C34','The prisoners do not choose to turn round. Someone has to drag them, and I had not noticed that before.'],['C33','Beard opens with Cicero and Catiline in 63 BC to show how the Romans argued about their own state.'],['C02','Seeing the frieze in order showed me that the procession is one story told around the whole building.'],['C08','It was funny, but the episode on Penelope made a serious point about whose voice the poem leaves out.']];
+const TOUR=[
+ {v:'home',sel:'.ht',h:'The home page',p:'This is what a sixth-form student sees first: three dated picks for the half term and a page for every subject. Press Next and the tour will take you through it. Each step has a button that does the clicking for you.'},
+ {v:'cave',pre:ensureUser,sel:'#cavePlq',h:'A subject page: The Cave',p:'Each subject page is designed around an idea from the subject. Classics is Plato\'s cave. The six plaques are the six kinds of activity, and the path in the picture has five stones to pass.'},
+ {v:'cave',pre:ensureUser,sel:'#caveItems',h:'Do an activity, write a note',p:'An activity counts only when the student writes what they took from it. Watch the cave get lighter as five activities are completed.',auto:['Complete five for me',()=>{filt.cave='all';seq(CAVE_AUTO.map(a=>()=>{S.cave[a[0]]={done:true,date:today,note:a[1]};renderPage('cave')}),650)}]},
+ {v:'econ',pre:ensureUser,sel:'#econ .vote',h:'A vote that stays private',p:'In Economics the student votes on Bank Rate before the decision and gives a reason. The vote stays on their device because it is a political opinion. The school records only that a vote was cast.',auto:['Cast a vote for me',()=>{if(voteCast)return;$('#econ .opts [data-v=Hold]').click();$('#econReason').value='Services inflation is still above target, so I would wait for one more set of data.';showLocal();castVote()}]},
+ {v:'kiosk',pre:ensureUser,sel:'#kiosk .rack',h:'Live news in French',p:'The French page fills with headlines each morning. The student reads one and writes two sentences in French, which go to the department.',auto:['Write two sentences for me',()=>{S.kiosk.R0={done:true,date:today,note:'Le gouvernement présente son budget. Je pense que les impôts vont augmenter l\'année prochaine.'};renderPage('kiosk');toast('Sent to the French department')}]},
+ {v:'record',pre:ensureUser,sel:'#recBody',h:'The student\'s own record',p:'Everything from every subject is gathered here with the notes in full. This is what the student takes into a personal statement or an interview.'},
+ {v:'tracker',pre:()=>{ensureUser();tview='form'},sel:'#trk',h:'What staff see',p:'The same record appears in the staff tracker, highlighted in gold. This is the tutor\'s view, with Copy for UCAS. The other two tabs are the sixth-form team view and the head of department view, where students who have not started are listed by name.'},
+ {v:'home',sel:'#lensBtn',h:'The inspector\'s lens',p:'The gold button in the top bar adds a note beside each feature saying which part of the Ofsted toolkit it meets, with the page number. Switch it on and look back through the pages.',auto:['Switch the lens on',()=>setLens(true)]}
+];
+let ti=0;
+function spot(sel){$$('.spot').forEach(e=>e.classList.remove('spot'));const el=sel&&$(sel);if(el){el.classList.add('spot');try{el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}}}
+function tourShow(){const t=TOUR[ti];if(t.pre)t.pre();go(t.v);$('#tour').classList.remove('hide');$('#tourC').textContent=`TOUR · ${ti+1} OF ${TOUR.length}`;$('#tourH').textContent=t.h;$('#tourP').textContent=t.p;
+  const a=$('#tourAuto');if(t.auto){a.classList.remove('hide');a.textContent=t.auto[0];a.onclick=()=>{t.auto[1]();a.classList.add('hide')}}else a.classList.add('hide');
+  $('#tourBack').disabled=ti===0;$('#tourNext').textContent=ti===TOUR.length-1?'Finish':'Next';setTimeout(()=>spot(t.sel),180)}
+function tourEnd(){$('#tour').classList.add('hide');spot(null)}
+$('#tourNext').onclick=()=>{if(ti<TOUR.length-1){ti++;tourShow()}else{tourEnd();toast('Tour finished. Everything is yours to click.')}};
+$('#tourBack').onclick=()=>{if(ti>0){ti--;tourShow()}};
+$('#tourX').onclick=tourEnd;
+$('#tourStart').onclick=()=>{ti=0;tourShow()};
+
+renderAll();
+const h0=location.hash.slice(1);
+if(!h0||h0==='home'){go('home');ti=0;tourShow()}else go(h0);
+</script>
+</body>
+</html>
